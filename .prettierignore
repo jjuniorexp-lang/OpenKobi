@@ -1,0 +1,10 @@
+node_modules
+out
+dist
+release
+coverage
+resources
+# código original copiado: tem que continuar idêntico ao 4.9.8
+src/main/legacy
+src/renderer/legacy
+tests/oracle/*.cjs

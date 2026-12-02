@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM"], "types": ["node"], "jsx": "react-jsx" },
+  "include": ["src/main/**/*.ts", "src/preload/**/*.ts", "src/shared/**/*.ts", "tests/**/*.ts", "tests/**/*.tsx", "src/renderer/env.d.ts", "*.config.ts", "*.config.mts"],
+  "exclude": []
+}

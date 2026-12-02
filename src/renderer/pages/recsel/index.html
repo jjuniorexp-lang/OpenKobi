@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>OpenKobi — escolher área</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        cursor: crosshair;
+        user-select: none;
+        font-family:
+          'Segoe UI',
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      #dim {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.38);
+      }
+      #box {
+        position: fixed;
+        display: none;
+        outline: 1.5px dashed #fff;
+        box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.38);
+        cursor: move;
+      }
+      #box i {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px #0004;
+      }
+      #box i[data-h='nw'] {
+        left: -6px;
+        top: -6px;
+        cursor: nwse-resize;
+      }
+      #box i[data-h='ne'] {
+        right: -6px;
+        top: -6px;
+        cursor: nesw-resize;
+      }
+      #box i[data-h='sw'] {
+        left: -6px;
+        bottom: -6px;
+        cursor: nesw-resize;
+      }
+      #box i[data-h='se'] {
+        right: -6px;
+        bottom: -6px;
+        cursor: nwse-resize;
+      }
+      #size {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        font: 600 13px inherit;
+        background: #0008;
+        padding: 4px 9px;
+        border-radius: 8px;
+        pointer-events: none;
+      }
+      #bar {
+        position: fixed;
+        left: 50%;
+        bottom: 46px;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        background: rgba(28, 28, 32, 0.92);
+        border: 1px solid #ffffff22;
+        border-radius: 14px;
+        padding: 6px;
+        box-shadow: 0 12px 40px #0008;
+        cursor: default;
+        backdrop-filter: blur(20px);
+      }
+      #bar span {
+        color: #fffc;
+        font-size: 13px;
+        padding: 0 10px;
+      }
+      button {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 16px;
+        font: 600 13px inherit;
+        cursor: pointer;
+        color: #fff;
+        background: #ffffff14;
+      }
+      button:hover {
+        background: #ffffff26;
+      }
+      #go {
+        background: #ff3b30;
+      }
+      #go:hover {
+        background: #ff5147;
+      }
+      #go:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      #go b {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #fff;
+        margin-right: 7px;
+        vertical-align: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dim"></div>
+    <div id="box">
+      <i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i>
+      <div id="size"></div>
+    </div>
+    <div id="bar">
+      <span id="tip">Arraste para marcar a área</span><button id="cancel">Cancelar</button
+      ><button id="go" disabled><b></b>Gravar</button>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+/*
+ * Cabin: tokens do visual novo (Tailwind 4). As telas redesenhadas importam este arquivo; as cores só existem aqui.
+ * Paleta "lareira": madeira escura e quente no fundo, brasa como cor de ação, musgo para sucesso e argila para erro.
+ */
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+
+  --color-night: #110e0c; /* fundo mais escuro (campos) */
+  --color-hearth: #1a1512; /* fundo do cartão */
+  --color-timber: #241d18; /* superfícies elevadas (botão secundário) */
+  --color-timber-hi: #2f2620;
+  --color-grain: #3a2f27; /* bordas */
+  --color-linen: #f5ede4; /* texto */
+  --color-ash: #a6978a; /* texto secundário */
+  --color-smoke: #7a6d62; /* texto apagado */
+
+  --color-ember: #f2a24a; /* ação principal */
+  --color-ember-hi: #f7b866;
+  --color-ember-ink: #2b1605; /* texto sobre a brasa */
+  --color-moss: #9fcf7f; /* sucesso */
+  --color-clay: #ff8f7d; /* erro */
+}

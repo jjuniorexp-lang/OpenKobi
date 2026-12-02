@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>WhatsApp (falso)</title>
+    <style>
+      body { display: flex; margin: 0; font: 14px sans-serif; }
+      #side { width: 300px; } #main { flex: 1; }
+      [contenteditable] { border: 1px solid #999; min-height: 30px; }
+      #pane-side span { display: block; padding: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="side">
+      <div contenteditable="true" id="busca"></div>
+      <div id="pane-side">
+        <span title="Outra Pessoa">Outra Pessoa</span>
+        <span title="Ana Clara">Ana Clara</span>
+      </div>
+    </div>
+    <div id="main">
+      <header><span id="h" title=""></span></header>
+      <footer><div contenteditable="true" id="box"></div></footer>
+    </div>
+    <script>
+      const h = document.getElementById('h');
+      const box = document.getElementById('box');
+      // clicar numa conversa abre ela (o título no cabeçalho)
+      for (const s of document.querySelectorAll('#pane-side span'))
+        s.addEventListener('mousedown', () => {
+          h.setAttribute('title', s.title);
+          h.textContent = s.title;
+        });
+      // Enter no campo "envia": o servidor grava a conversa e o texto
+      box.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Enter') return;
+        ev.preventDefault();
+        fetch('/got', { method: 'POST', body: JSON.stringify({ chat: h.title, text: box.textContent }) });
+        box.textContent = '';
+      });
+    </script>
+  </body>
+</html>
